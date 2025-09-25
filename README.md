@@ -151,7 +151,63 @@ docker-compose --version
 docker-compose up --build
 ```
 
-**IMPORTANTE**: Este proceso puede tomar 5-10 minutos la primera vez.
+**IMPORTANTE**: Este proceso puede tomar 5-10 minutos la primera vez. insertar registros manual mente por consola para poder usar el sistema
+#### 1. Abrir una NUEVA terminal y insertar los registros para poder usar completo el sistema t despues refrescar el navegador..
+```bash
+# Conectar a MySQL
+docker exec -it mysql_db mysql -uroot -proot telcox
+
+-- Cliente de prueba
+INSERT IGNORE INTO customers VALUES
+('CUST001', 'Juan Pérez García', 'juan.perez@email.com', '+34 612 345 678', 'Plan Premium', 'active'),
+('CUST002', 'María González', 'maria.gonzalez@email.com', '+34 623 456 789', 'Plan Básico', 'active'),
+('CUST003', 'Carlos López', 'carlos.lopez@email.com', '+34 634 567 890', 'Plan Premium', 'inactive');
+
+-- Datos de consumo
+INSERT IGNORE INTO consumption (customer_id,type,used,total,unit,percentage,reset_date) VALUES
+('CUST001','data',8.5,20,'GB',42.5,'2025-02-15'),
+('CUST001','minutes',245,500,'min',49,'2025-02-15'),
+('CUST001','sms',28,100,'SMS',28,'2025-02-15'),
+('CUST002','data',15.2,20,'GB',76,'2025-02-15'),
+('CUST002','minutes',389,500,'min',77.8,'2025-02-15'),
+('CUST002','sms',67,100,'SMS',67,'2025-02-15'),
+('CUST003','data',5.1,10,'GB',51,'2025-02-15'),
+('CUST003','minutes',123,300,'min',41,'2025-02-15'),
+('CUST003','sms',15,50,'SMS',30,'2025-02-15');
+
+-- Datos de facturación
+INSERT IGNORE INTO billing (customer_id,current_balance,currency,next_bill_date,monthly_fee) VALUES
+('CUST001',45.5,'EUR','2025-02-15',39.99),
+('CUST002',23.75,'EUR','2025-02-20',25.99),
+('CUST003',78.90,'EUR','2025-02-10',39.99);
+
+-- Pagos de prueba
+INSERT IGNORE INTO billing_payments (billing_id,amount,payment_date,method) VALUES
+(1,39.99,'2025-01-15','Tarjeta de Crédito'),
+(1,10.00,'2025-01-20','Transferencia'),
+(2,25.99,'2025-01-18','PayPal'),
+(3,39.99,'2025-01-12','Tarjeta de Débito');
+
+-- Servicios disponibles
+INSERT IGNORE INTO services VALUES
+('1','Datos Móviles','20GB de datos de alta velocidad','active'),
+('2','Llamadas Nacionales','500 minutos incluidos','active'),
+('3','SMS','100 SMS incluidos','active'),
+('4','Roaming Internacional','Servicio de roaming internacional','active'),
+('5','Datos Extra','5GB adicionales','active'),
+('6','Llamadas Internacionales','200 minutos internacionales','inactive');
+
+-- Relaciones cliente-servicio
+INSERT IGNORE INTO customer_services VALUES
+('CUST001','1'),
+('CUST001','2'),
+('CUST001','3'),
+('CUST001','4'),
+('CUST002','1'),
+('CUST002','2'),
+('CUST002','3'),
+('CUST003','1'),
+('CUST003','2');
 
 ### Paso 4: Verificar que Todo Está Funcionando
 Busca estos mensajes en la consola:
